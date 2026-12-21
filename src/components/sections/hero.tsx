@@ -16,6 +16,8 @@ import { config } from "@/data/config";
 
 import SectionWrapper from "../ui/section-wrapper";
 
+const RESUME_URL = "";
+
 // preloader overlay covers hero while loading -> render plain so server html carries the text,
 // then swap to the animated wrappers at the same moment they used to mount
 const Blur = ({ animate, delay, children }: { animate: boolean; delay: number; children: React.ReactNode }) =>
@@ -62,12 +64,12 @@ const HeroSection = () => {
                       className={cn(
                         "-ml-[6px] leading-none text-transparent text-slate-800 text-left",
                         "font-bold text-7xl md:text-7xl lg:text-8xl xl:text-9xl",
-                        "cursor-default text-edge-outline font-display "
+                        "cursor-default text-edge-outline font-display tracking-wide"
                       )}
                     >
                       {config.author.split(" ")[0]}
                       <br className="md:block hiidden" />
-                      {config.author.split(" ")[1]}
+                      {config.author.split(" ").slice(1).join(" ")}
                     </h1>
                   </TooltipTrigger>
                   <TooltipContent
@@ -91,20 +93,26 @@ const HeroSection = () => {
               </Blur>
             </div>
             <div className="mt-8 flex flex-col gap-3 w-fit">
-              <Link
-                href={
-                  "https://drive.google.com/file/d/1MTSsUA8V7Po2AsNXT8kZ5sLOpzC8l7qm/view?usp=sharing"
-                }
-                target="_blank"
-                className="flex-1"
-              >
-                <Box animate={!isLoading} delay={2}>
-                  <Button className="flex items-center gap-2 w-full">
-                    <File size={24} />
-                    <p>Resume</p>
-                  </Button>
-                </Box>
-              </Link>
+              {/* Isi RESUME_URL (misal "/resume.pdf") supaya tombol Resume membuka CV */}
+              {RESUME_URL ? (
+                <Link href={RESUME_URL} target="_blank" className="flex-1">
+                  <Box animate={!isLoading} delay={2}>
+                    <Button className="flex items-center gap-2 w-full">
+                      <File size={24} />
+                      <p>Resume</p>
+                    </Button>
+                  </Box>
+                </Link>
+              ) : (
+                <div className="flex-1">
+                  <Box animate={!isLoading} delay={2}>
+                    <Button className="flex items-center gap-2 w-full">
+                      <File size={24} />
+                      <p>Resume</p>
+                    </Button>
+                  </Box>
+                </div>
+              )}
               <div className="md:self-start flex gap-3">
                 <Tooltip delayDuration={300}>
                   <TooltipTrigger asChild>
@@ -122,14 +130,16 @@ const HeroSection = () => {
                   </TooltipContent>
                 </Tooltip>
                 <div className="flex items-center h-full gap-2">
-                  <Link
-                    href={config.social.twitter}
-                    target="_blank"
-                  >
-                    <Button variant={"outline"}>
-                      <SiX size={24} />
-                    </Button>
-                  </Link>
+                  {config.social.twitter && (
+                    <Link
+                      href={config.social.twitter}
+                      target="_blank"
+                    >
+                      <Button variant={"outline"}>
+                        <SiX size={24} />
+                      </Button>
+                    </Link>
+                  )}
                   <Link
                     href={config.social.github}
                     target="_blank"
