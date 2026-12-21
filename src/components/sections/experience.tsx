@@ -108,11 +108,9 @@ const ExperienceCard = ({
           </div>
         </CardHeader>
         <CardContent className="space-y-6">
-          <ul className="list-disc list-outside ml-4 space-y-2 text-base text-muted-foreground leading-relaxed">
-            {experience.description.map((point, i) => (
-              <li key={i}>{point}</li>
-            ))}
-          </ul>
+          <p className="text-base text-muted-foreground leading-relaxed">
+            {experience.description.join(" ")}
+          </p>
 
           <div className="flex flex-wrap gap-2">
             {experience.skills.map((skillName) => {

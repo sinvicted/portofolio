@@ -796,7 +796,6 @@ const projects: Project[] = [
     src: "/assets/projects-screenshots/portfolio/landing.png",
     screenshots: ["1.png"],
     live: "https://panji-portofolio-iota.vercel.app",
-    github: "",
     skills: {
       frontend: [
         PROJECT_SKILLS.ts,
