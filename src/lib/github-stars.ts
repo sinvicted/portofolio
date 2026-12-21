@@ -8,6 +8,7 @@ export async function getGithubStars(): Promise<number> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 300 });
 
+  try {
   const res = await fetch(
     `https://api.github.com/repos/${config.githubUsername}/${config.githubRepo}`,
     { headers: { Accept: "application/vnd.github+json" } },
@@ -21,4 +22,8 @@ export async function getGithubStars(): Promise<number> {
     throw new Error("Unexpected GitHub API response shape");
   }
   return data.stargazers_count;
+  } catch {
+    // repo not found / rate limited -> show 0 instead of failing the build
+    return 0;
+  }
 }
